@@ -2,6 +2,7 @@
 
 import { BattleZapSettings } from "@/src/ui/battle-zap-settings";
 import { BattleThemeEditor } from "@/src/ui/battle-theme-editor";
+import { BattlePrint } from "@/src/ui/battle-print";
 import Link from "next/link";
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { verifyEvent } from "nostr-tools/pure";
@@ -209,6 +210,7 @@ export function BattleAdminEditor({
 }) {
   const copy = ADMIN_COPY[locale];
   const [session, setSession] = useState<ZapBattleSession>({ ...DEFAULT_SESSION, id: sessionId });
+  const [savedSession, setSavedSession] = useState<ZapBattleSession | null>(null);
   const solo = sessionMode(session) === "solo";
   const ja = locale === "ja";
   const [durationDraft, setDurationDraft] = useState(() => durationInputParts(DEFAULT_SESSION.durationSeconds));
@@ -230,6 +232,7 @@ export function BattleAdminEditor({
 
   useEffect(() => {
     setAdminTokenLoaded(false);
+    setSavedSession(null);
     const storedToken = readStoredAdminToken(sessionId);
     setAdminToken(storedToken);
     setAdminTokenLoaded(true);
@@ -245,6 +248,7 @@ export function BattleAdminEditor({
         const json = await response.json() as SessionResponse;
         if (!cancelled) {
           setSession(json.session);
+          setSavedSession(json.session);
           setDurationDraft(durationInputParts(json.session.durationSeconds));
         }
       } catch (error) {
@@ -286,6 +290,7 @@ export function BattleAdminEditor({
       if (!response.ok) throw new Error(json.errors?.join(" / ") || copy.saveFailed);
       if (!json.session) throw new Error(copy.saveFailed);
       setSession(json.session);
+      setSavedSession(json.session);
       onSessionChange?.(json.session);
       setStatus(saveStatusMessage(json.session, successMessage, copy));
     } catch (error) {
@@ -482,6 +487,7 @@ export function BattleAdminEditor({
       const inactiveSession = { ...DEFAULT_SESSION, id: sessionId };
       const finalStatus = tempCleanupIncomplete ? copy.deleteSavedPartial : copy.deleteSaved;
       setSession(inactiveSession);
+      setSavedSession(null);
       if (onSessionDelete) onSessionDelete(finalStatus);
       else onSessionChange?.(inactiveSession);
       setDurationDraft(durationInputParts(DEFAULT_SESSION.durationSeconds));
@@ -661,6 +667,8 @@ export function BattleAdminEditor({
       </section>
 
       {status ? <p className="admin-status">{status}</p> : null}
+
+      <BattlePrint session={session} savedSession={savedSession} disabled={loading || saving || imageUploading} locale={locale} />
 
       <section className="admin-card">
         <h2>{copy.iframeTitle}</h2>

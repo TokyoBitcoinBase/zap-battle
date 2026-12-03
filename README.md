@@ -30,6 +30,15 @@ https://zap-battle.tokyobitcoin.space
 - Temporary contestant Nostr profiles for entrants without Nostr accounts
 - WordPress iframe embed support
 - English/Japanese display toggle
+- Printable A4 QR signs with participant colors, selectable content, and a preview
+
+In the admin settings, use **Printable PDF** to download one A4 portrait page per
+selected participant (one performer in Solo mode). Check which items to include:
+QR code, participant color, name, Lightning Address, event title, and public
+display URL. Save changes before downloading; the preview uses the saved settings.
+The QR destination stays fixed for the same event ID and participant side across
+starts and ends. It resolves to the currently saved recipient, so replace printed
+signs when reusing an event for different participants or changing their details.
 
 ## Architecture
 

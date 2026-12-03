@@ -101,3 +101,18 @@
   --timeup-radius: var(--ui-control-radius);
   --timeup-shadow: var(--ui-shadow);
 }
+:root {
+  /* Printed venue signs: white paper, large QR, saved participant color. */
+  --print-paper: #ffffff;
+  --print-gap: 16px;
+  --print-space: 24px;
+  --print-small: 13px;
+  --print-control-height: 32px;
+  --print-heading: 20px;
+  --print-radius: var(--ui-radius);
+  --print-preview-width: 310px;
+  --print-preview-shadow: var(--ui-shadow);
+}
+@media (max-width: 700px) {
+  .battle-print { --print-control-height: 44px; }
+}

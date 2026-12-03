@@ -4,10 +4,11 @@ import type { BattleSide, Contestant } from "@/src/types";
 
 type QrContestant = Pick<Contestant, "side" | "lightningAddress">;
 export type ContestantQrLoader = (sessionId: string, contestant: QrContestant) => Promise<string>;
+type QrImageOptions = { width: number; margin: number };
 
 // Keep at most one QR per side for the lifetime of the display, including while
 // the final result replaces the contestant stage. Run times never identify a QR.
-export function createContestantQrLoader(): ContestantQrLoader {
+export function createContestantQrLoader(options: QrImageOptions = { width: 640, margin: 2 }): ContestantQrLoader {
   const cache = new Map<BattleSide, { key: string; dataUrl: Promise<string> }>();
   return (sessionId, contestant) => {
     const key = JSON.stringify([sessionId, contestant.lightningAddress.trim()]);
@@ -16,7 +17,7 @@ export function createContestantQrLoader(): ContestantQrLoader {
 
     const entry = {
       key,
-      dataUrl: createQr(sessionId, contestant).catch(error => {
+      dataUrl: createQr(sessionId, contestant, options).catch(error => {
         if (cache.get(contestant.side) === entry) cache.delete(contestant.side);
         throw error;
       })
@@ -26,7 +27,7 @@ export function createContestantQrLoader(): ContestantQrLoader {
   };
 }
 
-async function createQr(sessionId: string, contestant: QrContestant): Promise<string> {
+async function createQr(sessionId: string, contestant: QrContestant, options: QrImageOptions): Promise<string> {
   if (!contestant.lightningAddress.trim()) throw new Error("Lightning Address not set.");
   const response = await fetch("/api/zap-live/token", {
     method: "POST",
@@ -38,8 +39,8 @@ async function createQr(sessionId: string, contestant: QrContestant): Promise<st
   if (!json.lnurlPayUrl) throw new Error("LNURL token response is missing lnurlPayUrl.");
   return QRCode.toDataURL(`lightning:${encodeLnurl(json.lnurlPayUrl)}`, {
     errorCorrectionLevel: "L",
-    margin: 2,
-    width: 640,
+    margin: options.margin,
+    width: options.width,
     color: { dark: "#050505", light: "#ffffff" }
   });
 }

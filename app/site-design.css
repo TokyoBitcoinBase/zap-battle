@@ -1,4 +1,32 @@
 /* Shared arena styling. Event colors and backgrounds still come from themeStyle. */
+.battle-print { margin-block: var(--print-space); }
+.battle-print-heading { align-items: flex-start; display: flex; gap: var(--print-gap); justify-content: space-between; margin-bottom: var(--print-space); }
+.battle-print .battle-print-heading h2 { font-size: var(--print-heading); margin: 0 0 var(--print-gap); }
+.battle-print-heading p, .battle-print-note, .battle-print-preview-area > p, .battle-print-placeholder { color: var(--muted); font-size: var(--print-small); line-height: 1.8; margin: 0; }
+.battle-print-format { color: var(--gold); flex: none; font-size: var(--print-small); font-variant-numeric: tabular-nums; }
+.battle-print-layout { display: grid; gap: var(--print-space); grid-template-columns: minmax(0, 1fr) minmax(240px, var(--print-preview-width)); }
+.battle-print-controls { min-width: 0; }
+.battle-print fieldset { border: 0; margin: 0 0 var(--print-space); min-width: 0; padding: 0; }
+.battle-print legend { color: var(--text); font-size: var(--print-small); font-weight: 700; margin-bottom: var(--print-gap); }
+.battle-print-fields { display: grid; gap: var(--print-gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.battle-print .checkbox-field { align-items: center; color: var(--text); cursor: pointer; display: flex; font-size: var(--print-small); gap: var(--print-gap); line-height: 1.6; margin: 0; min-height: var(--print-control-height); overflow-wrap: anywhere; }
+.battle-print fieldset > .checkbox-field + .checkbox-field { margin-top: var(--print-gap); }
+.battle-print input[type=checkbox] { accent-color: var(--gold); flex: none; height: var(--print-gap); width: var(--print-gap); }
+.battle-print-note + .battle-print-note { margin-top: var(--print-gap); }
+.battle-print-warning { color: var(--ui-danger); font-size: var(--print-small); line-height: 1.8; }
+.battle-print-download { align-items: flex-start; display: flex; flex-wrap: wrap; gap: var(--print-gap); margin-top: var(--print-space); }
+.battle-print-download > span { align-self: center; color: var(--green); font-size: var(--print-small); }
+.battle-print-preview-area { align-self: start; background: var(--bg); border-radius: var(--print-radius); min-width: 0; padding: var(--print-gap); }
+.battle-print-preview-area > p { margin-bottom: var(--print-gap); }
+.battle-print-previews { display: grid; gap: var(--print-gap); }
+.battle-print-previews canvas { background: var(--print-paper); box-shadow: var(--print-preview-shadow); display: block; height: auto; width: 100%; }
+.battle-print-placeholder { align-items: center; aspect-ratio: 210 / 297; display: flex; padding: var(--print-space); text-align: center; }
+@media (max-width: 700px) {
+  .battle-print-layout { grid-template-columns: minmax(0, 1fr); }
+  .battle-print-preview-area { justify-self: center; max-width: var(--print-preview-width); width: 100%; }
+  .battle-print-fields { grid-template-columns: minmax(0, 1fr); }
+}
+
 body {
   background: radial-gradient(ellipse at 90% 0, #ff7a1a12, transparent 50%), var(--ui-bg);
   font-family: var(--ui-body-font);
